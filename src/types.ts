@@ -7,6 +7,7 @@ export interface AppPrices {
 }
 
 export interface AppData {
+  title?: string;
   url?: string;
   prices?: AppPrices;
 }

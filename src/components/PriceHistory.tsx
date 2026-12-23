@@ -12,6 +12,7 @@ interface PriceHistoryPrices {
 interface PriceHistoryProps {
   url: string;
   prices: PriceHistoryPrices;
+  title?: string;
 }
 
 function formatDiff(current: string, historical: string): string | null {
@@ -28,13 +29,13 @@ function PriceTag({ tag: Tag, price, currency, diff }: Readonly<{ tag: 'span' | 
   );
 }
 
-export function PriceHistory({ url, prices }: Readonly<PriceHistoryProps>) {
+export function PriceHistory({ url, prices, title }: Readonly<PriceHistoryProps>) {
   return (
     <a href={url} class="ggdeals_price_history">
       <img src="https://raw.githubusercontent.com/Juzlus/GG.deals-on-Steam/refs/heads/server/icons/ggdeals_logo_white.png" alt="icon"/>
       <div>
         <p class="ggdeals_current">
-          Current price is{' '}
+          {title ? `${title}: current price is` : 'Current price is'}{' '}
           <PriceTag tag="b" price={prices.currentRetail} currency={prices.currency} diff={formatDiff(prices.currentRetail, prices.historicalRetail)} />
           {' '}at Official shops
           {prices.currentKeyshops && (
@@ -60,7 +61,7 @@ export function PriceHistory({ url, prices }: Readonly<PriceHistoryProps>) {
   );
 }
 
-export function renderPriceHistory(app: AppData | undefined, container: Element): boolean {
+export function renderPriceHistory(app: AppData | undefined, container: Element, title?: string): boolean {
   const prices = app?.prices;
   if (
     !app ||
@@ -74,7 +75,7 @@ export function renderPriceHistory(app: AppData | undefined, container: Element)
     return false;
 
   render(
-    <PriceHistory url={app.url || '#'} prices={{ ...prices, currentRetail: prices.currentRetail, historicalRetail: prices.historicalRetail }} />,
+    <PriceHistory title={title} url={app.url || '#'} prices={{ ...prices, currentRetail: prices.currentRetail, historicalRetail: prices.historicalRetail }} />,
     container,
   );
   return true;
