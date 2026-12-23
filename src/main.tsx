@@ -9,6 +9,7 @@ import { SettingsPanel } from './components/SettingsPanel';
 import { initApp } from './pages/app';
 import { initBundle } from './pages/bundle';
 import { initCart } from './pages/cart';
+import { initFanatical } from './pages/fanatical';
 import { initRecommended } from './pages/recommended';
 import { initSearch } from './pages/search';
 import { initWishlist } from './pages/wishlist';
@@ -71,6 +72,13 @@ function detectPageAndInit() {
 
 function main() {
   injectStyles();
+
+  if (location.hostname === 'www.fanatical.com') {
+    updateColors();
+    initFanatical();
+    return;
+  }
+
   mountSettingsPanel();
 
   waitForElm('#global_header').then((el) => {

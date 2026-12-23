@@ -11,7 +11,7 @@
 
 # About
 
-**GG.deals-on-Steam** is a userscript for [Steam](https://store.steampowered.com) that shows the **current lowest prices** of games from [GG.deals](https://gg.deals), directly on Steam pages.
+**GG.deals-on-Steam** is a userscript for [Steam](https://store.steampowered.com) that shows the **current lowest prices** of games from [GG.deals](https://gg.deals), directly on Steam and [Fanatical](https://www.fanatical.com) pages.
 
 ## 🔍 Supported Steam pages
 - App page
@@ -20,6 +20,12 @@
 - Cart page
 - Search page
 - Recommended page
+
+## 🔍 Supported Fanatical pages
+- Game page
+- DLC page
+
+Set your API key and region on Steam. Fanatical uses the same settings.
 
 
 ## 📁 How to install

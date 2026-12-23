@@ -37,7 +37,7 @@ function fetchURL(url: string): Promise<string | null> {
 
 const STALE_MS = 60 * 60 * 1000; // 1 hour
 
-export async function getAppIds(): Promise<AppMap | null> {
+export async function getPrices(ids: Iterable<string>): Promise<AppMap | null> {
   const cachedAt = Number(getFromStorage(STORAGE_KEYS.lastAppIdsTimestamp, 0));
   const isStale = Date.now() - cachedAt > STALE_MS;
 
@@ -47,14 +47,9 @@ export async function getAppIds(): Promise<AppMap | null> {
 
   const lastAppIds: AppMap = getFromStorage(STORAGE_KEYS.lastAppIds, {});
   const appIds = new Set<string>();
-
-  const APP_ID_RE = /\/app\/(\d+)/;
-  document.querySelectorAll<HTMLAnchorElement>('[href*="store.steampowered.com/app/"]').forEach((e) => {
-    const id = APP_ID_RE.exec(e.href)?.[1];
-    if (id && !(id in lastAppIds) && !e.classList.contains('ggdeals_used_price')) {
-      appIds.add(id);
-    }
-  });
+  for (const id of ids) {
+    if (!(id in lastAppIds)) appIds.add(id);
+  }
 
   if (appIds.size === 0) {
     console.log('[GG.deals on Steam] From Storage');
@@ -93,4 +88,14 @@ export async function getAppIds(): Promise<AppMap | null> {
   setToStorage(STORAGE_KEYS.lastAppIdsTimestamp, Date.now());
   console.log(`[GG.deals on Steam] From Fetch: ${appIds.size}`);
   return merged;
+}
+
+export function getAppIds(): Promise<AppMap | null> {
+  const APP_ID_RE = /\/app\/(\d+)/;
+  const ids: string[] = [];
+  document.querySelectorAll<HTMLAnchorElement>('[href*="store.steampowered.com/app/"]').forEach((e) => {
+    const id = APP_ID_RE.exec(e.href)?.[1];
+    if (id && !e.classList.contains('ggdeals_used_price')) ids.push(id);
+  });
+  return getPrices(ids);
 }

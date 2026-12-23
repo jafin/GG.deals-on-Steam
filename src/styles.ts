@@ -88,6 +88,15 @@ const CONTENT_CSS = `
     background-position: center;
 }
 
+.ggdeals_fanatical .ggdeals_price_history, .ggdeals_fanatical .ggdeals_price_history:hover {
+    color: rgb(198, 212, 223);
+    text-decoration: none;
+}
+
+.ggdeals_fanatical .ggdeals_lowest {
+    margin-bottom: 0;
+}
+
 .ggdeals_price {
     color: var(--priceColor);
 }

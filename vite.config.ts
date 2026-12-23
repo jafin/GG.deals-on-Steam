@@ -22,12 +22,13 @@ export default defineConfig({
         name: 'GG.deals on Steam',
         namespace: 'ggdeals-on-steam',
         version,
-        description: 'Displays the current lowest prices from GG.deals directly on Steam store pages.',
+        description: 'Displays the current lowest prices from GG.deals directly on Steam and Fanatical store pages.',
         author: 'jafin (fork of Juzlus)',
         homepageURL: 'https://github.com/jafin/GG.deals-on-Steam',
         icon: 'https://raw.githubusercontent.com/jafin/GG.deals-on-Steam/main/icons/ggdeals_logo_white.png',
         match: [
           'https://store.steampowered.com/*',
+          'https://www.fanatical.com/*',
         ],
         grant: [
           'GM_xmlhttpRequest',
