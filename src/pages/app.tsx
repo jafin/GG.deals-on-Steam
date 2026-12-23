@@ -1,6 +1,5 @@
-import { render } from 'preact';
 import { getAppIds } from '../api';
-import { PriceHistory } from '../components/PriceHistory';
+import { renderPriceHistory } from '../components/PriceHistory';
 import { STORAGE_KEYS, DEFAULT_SUBPAGES } from '../constants';
 import { getFromStorage } from '../storage';
 import type { AppMap } from '../types';
@@ -31,26 +30,10 @@ function setDLCPrice(apps: AppMap) {
 function setPriceHistory(apps: AppMap) {
   const id = window.location.href.match(APP_ID_RE)?.[1];
   if (!id) return;
-  const app = apps[id];
-  if (!app) return;
-
-  const { prices } = app;
-  if (
-    !prices?.currentRetail ||
-    !prices.historicalRetail ||
-    (prices.currentRetail === '0.00' &&
-      prices.historicalRetail === '0.00' &&
-      !prices.currentKeyshops &&
-      !prices.historicalKeyshops)
-  )
-    return;
-
   const container = document.createElement('div');
-  document.querySelector('#game_area_purchase')?.prepend(container);
-  render(
-    <PriceHistory url={app.url || '#'} prices={{ ...prices, currentRetail: prices.currentRetail, historicalRetail: prices.historicalRetail }} />,
-    container,
-  );
+  if (renderPriceHistory(apps[id], container)) {
+    document.querySelector('#game_area_purchase')?.prepend(container);
+  }
 }
 
 export async function initApp() {

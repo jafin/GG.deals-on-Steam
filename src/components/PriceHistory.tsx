@@ -1,3 +1,6 @@
+import { render } from 'preact';
+import type { AppData } from '../types';
+
 interface PriceHistoryPrices {
   currentRetail: string;
   historicalRetail: string;
@@ -55,4 +58,24 @@ export function PriceHistory({ url, prices }: Readonly<PriceHistoryProps>) {
       </div>
     </a>
   );
+}
+
+export function renderPriceHistory(app: AppData | undefined, container: Element): boolean {
+  const prices = app?.prices;
+  if (
+    !app ||
+    !prices?.currentRetail ||
+    !prices.historicalRetail ||
+    (prices.currentRetail === '0.00' &&
+      prices.historicalRetail === '0.00' &&
+      !prices.currentKeyshops &&
+      !prices.historicalKeyshops)
+  )
+    return false;
+
+  render(
+    <PriceHistory url={app.url || '#'} prices={{ ...prices, currentRetail: prices.currentRetail, historicalRetail: prices.historicalRetail }} />,
+    container,
+  );
+  return true;
 }
