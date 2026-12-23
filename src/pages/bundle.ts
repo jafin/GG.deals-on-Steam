@@ -30,15 +30,17 @@ function setBundleGamePrice(apps: AppMap) {
 }
 
 export async function initBundle() {
-  if (!await waitForElm('.ImpressionTrackedElement')) return;
-
   const activeSubpages = getFromStorage(STORAGE_KEYS.activeSubpages, DEFAULT_SUBPAGES);
   if (!activeSubpages.includes('bundle')) return;
 
+  const pageApps = await getAppIds();
+  if (pageApps) setBundleGamePrice(pageApps);
+
+  // The similar-games carousel may not render in time, for example in a background tab.
+  if (!await waitForElm('.ImpressionTrackedElement')) return;
   if (document.querySelector('.ggdeals_similar_game_price')) return;
   await clickCarouselButtons([0]);
-  const apps = await getAppIds();
-  if (!apps) return;
-  setBundleGamePrice(apps);
-  setSimilarGamePrice(apps);
+  const carouselApps = await getAppIds();
+  if (!carouselApps) return;
+  setSimilarGamePrice(carouselApps);
 }
