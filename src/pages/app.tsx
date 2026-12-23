@@ -54,16 +54,20 @@ function setPriceHistory(apps: AppMap) {
 }
 
 export async function initApp() {
-  if (!await waitForElm('.CapsuleDecorators')) return;
-
   const activeSubpages = getFromStorage(STORAGE_KEYS.activeSubpages, DEFAULT_SUBPAGES);
   if (!activeSubpages.includes('app')) return;
 
+  const pageApps = await getAppIds();
+  if (pageApps) {
+    setDLCPrice(pageApps);
+    setPriceHistory(pageApps);
+  }
+
+  // Steam omits the similar-games carousel on some pages, such as DLC with no recommendations.
+  if (!await waitForElm('.CapsuleDecorators')) return;
   if (document.querySelector('.ggdeals_similar_game_price')) return;
   await clickCarouselButtons([0, 2]);
-  const apps = await getAppIds();
-  if (!apps) return;
-  setDLCPrice(apps);
-  setSimilarGamePrice(apps, { removeExtra: true });
-  setPriceHistory(apps);
+  const carouselApps = await getAppIds();
+  if (!carouselApps) return;
+  setSimilarGamePrice(carouselApps, { removeExtra: true });
 }
